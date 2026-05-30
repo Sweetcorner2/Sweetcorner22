@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sandra's Sweet Corner — Austin, Texas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Lato', sans-serif; background: #f0f6ff; }
+    .nav { background: #fff; border-bottom: 0.5px solid #b5d4f4; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 58px; }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 20px; color: #0c447c; font-weight: 600; }
+    .nav-links { display: flex; gap: 24px; }
+    .nav-links a { font-size: 13px; color: #185fa5; text-decoration: none; font-weight: 700; cursor: pointer; }
+    .hero { background: linear-gradient(160deg, #0c447c 0%, #185fa5 55%, #378add 100%); padding: 4rem 2rem 5rem; text-align: center; position: relative; overflow: hidden; }
+    .hero-glow { position: absolute; width: 300px; height: 300px; border-radius: 50%; background: rgba(255,255,255,0.06); top: -60px; right: -60px; }
+    .hero-glow2 { position: absolute; width: 200px; height: 200px; border-radius: 50%; background: rgba(255,255,255,0.05); bottom: -40px; left: -40px; }
+    .hero-badge { display: inline-block; background: rgba(255,255,255,0.15); color: #e6f1fb; font-size: 11px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; padding: 5px 14px; border-radius: 20px; border: 0.5px solid rgba(255,255,255,0.3); margin-bottom: 1.25rem; }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: 36px; color: #fff; line-height: 1.25; margin-bottom: 1rem; font-weight: 600; }
+    .hero h1 em { font-style: italic; color: #b5d4f4; }
+    .hero p { font-size: 15px; color: rgba(255,255,255,0.82); max-width: 480px; margin: 0 auto 1.75rem; line-height: 1.8; }
+    .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary { background: #fff; color: #0c447c; font-size: 14px; font-weight: 700; padding: 11px 24px; border-radius: 30px; border: none; cursor: pointer; }
+    .btn-outline { background: transparent; color: #fff; font-size: 14px; font-weight: 700; padding: 10px 24px; border-radius: 30px; border: 1.5px solid rgba(255,255,255,0.5); cursor: pointer; }
+    .pastry-strip { display: flex; gap: 12px; padding: 1.25rem 2rem; background: #fff; border-bottom: 0.5px solid #b5d4f4; justify-content: center; flex-wrap: wrap; }
+    .pastry-chip { background: #e6f1fb; border: 0.5px solid #85b7eb; border-radius: 20px; padding: 6px 16px; font-size: 13px; color: #0c447c; font-weight: 700; }
+    .section { padding: 2.5rem 2rem; max-width: 720px; margin: 0 auto; }
+    .section-tag { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #185fa5; margin-bottom: 0.5rem; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: 24px; color: #0c447c; margin-bottom: 0.75rem; font-weight: 600; }
+    .about-card { background: #fff; border: 0.5px solid #b5d4f4; border-radius: 14px; padding: 1.5rem; margin-top: 1.25rem; display: flex; gap: 1.25rem; align-items: flex-start; }
+    .about-avatar { width: 56px; height: 56px; min-width: 56px; border-radius: 50%; background: linear-gradient(135deg, #185fa5, #378add); display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 22px; color: #fff; font-weight: 600; }
+    .about-text p { font-size: 14px; color: #444; line-height: 1.85; }
+    .about-text strong { color: #0c447c; }
+    .divider { border: none; border-top: 0.5px solid #b5d4f4; margin: 0; }
+    .menu-tabs { display: flex; gap: 8px; margin-bottom: 1.25rem; flex-wrap: wrap; }
+    .tab { background: #e6f1fb; border: 0.5px solid #85b7eb; border-radius: 20px; padding: 6px 16px; font-size: 13px; color: #185fa5; font-weight: 700; cursor: pointer; }
+    .tab.active { background: #185fa5; color: #fff; border-color: #185fa5; }
+    .menu-list { display: flex; flex-direction: column; gap: 10px; }
+    .menu-row { background: #fff; border: 0.5px solid #b5d4f4; border-radius: 12px; padding: 1rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .menu-row-left { display: flex; align-items: center; gap: 14px; }
+    .menu-icon { width: 46px; height: 46px; border-radius: 10px; background: #e6f1fb; display: flex; align-items: center; justify-content: center; font-size: 22px; min-width: 46px; }
+    .menu-name { font-family: 'Playfair Display', serif; font-size: 15px; color: #0c447c; font-weight: 600; margin-bottom: 3px; }
+    .menu-desc { font-size: 12px; color: #666; line-height: 1.55; font-style: italic; max-width: 320px; }
+    .menu-price { font-size: 16px; font-weight: 700; color: #185fa5; white-space: nowrap; }
+    .menu-badge { font-size: 10px; font-weight: 700; background: #e6f1fb; color: #0c447c; border-radius: 10px; padding: 2px 8px; margin-left: 8px; letter-spacing: 0.5px; }
+    .contact-overlay { display: none; position: fixed; inset: 0; background: rgba(12,68,124,0.55); z-index: 999; align-items: center; justify-content: center; }
+    .contact-overlay.open { display: flex; }
+    .contact-modal { background: #fff; border-radius: 18px; padding: 2rem; max-width: 340px; width: 90%; position: relative; border: 0.5px solid #b5d4f4; }
+    .modal-close { position: absolute; top: 14px; right: 16px; background: #e6f1fb; border: none; border-radius: 50%; width: 28px; height: 28px; cursor: pointer; font-size: 16px; color: #0c447c; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+    .modal-title { font-family: 'Playfair Display', serif; font-size: 20px; color: #0c447c; margin-bottom: 0.4rem; }
+    .modal-sub { font-size: 13px; color: #666; margin-bottom: 1.5rem; line-height: 1.6; }
+    .contact-option { display: flex; align-items: center; gap: 14px; background: #f0f6ff; border: 0.5px solid #b5d4f4; border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 10px; text-decoration: none; cursor: pointer; }
+    .contact-option:hover { background: #e6f1fb; }
+    .contact-icon { width: 40px; height: 40px; border-radius: 10px; background: #185fa5; display: flex; align-items: center; justify-content: center; font-size: 18px; min-width: 40px; }
+    .contact-label { font-size: 11px; color: #888; letter-spacing: 0.5px; text-transform: uppercase; font-weight: 700; margin-bottom: 2px; }
+    .contact-value { font-size: 14px; color: #0c447c; font-weight: 700; }
+    .cta-block { background: linear-gradient(135deg, #0c447c, #185fa5); border-radius: 14px; padding: 2rem; text-align: center; margin: 2rem; }
+    .cta-block h2 { font-family: 'Playfair Display', serif; font-size: 22px; color: #fff; margin-bottom: 0.5rem; }
+    .cta-block p { font-size: 13px; color: rgba(255,255,255,0.8); margin-bottom: 1.5rem; line-height: 1.7; }
+    .cta-btn { background: #fff; color: #0c447c; font-size: 14px; font-weight: 700; padding: 11px 28px; border-radius: 30px; border: none; cursor: pointer; }
+    .footer { background: #0c447c; padding: 1.25rem 2rem; text-align: center; }
+    .footer p { font-size: 12px; color: rgba(255,255,255,0.55); }
+    .footer strong { color: #b5d4f4; }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-logo">Sandra's Sweet Corner</div>
+    <div class="nav-links">
+      <a onclick="scrollTo(0,0)">Home</a>
+      <a onclick="document.getElementById('menu-sec').scrollIntoView({behavior:'smooth'})">Menu</a>
+      <a onclick="document.getElementById('about-sec').scrollIntoView({behavior:'smooth'})">About</a>
+      <a onclick="openContact()">Contact</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-glow2"></div>
+    <div class="hero-badge">Austin, Texas — Homemade Pastries</div>
+    <h1>Pastries Made with<br><em>Hands You Can Trust.</em></h1>
+    <p>Small-batch, scratch-made pastries baked fresh every morning — brought to you with love from the heart of Austin, Texas.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="openContact()">Order Now</button>
+      <button class="btn-outline" onclick="document.getElementById('menu-sec').scrollIntoView({behavior:'smooth'})">See Our Menu</button>
+    </div>
+  </div>
+
+  <div class="pastry-strip">
+    <span class="pastry-chip">Butter Croissants</span>
+    <span class="pastry-chip">Cinnamon Rolls</span>
+    <span class="pastry-chip">Almond Tarts</span>
+    <span class="pastry-chip">Seasonal Specials</span>
+    <span class="pastry-chip">Custom Orders</span>
+    <span class="pastry-chip">Gift Boxes</span>
+  </div>
+
+  <div class="section" id="about-sec">
+    <div class="section-tag">About Us</div>
+    <div class="section-title">Hi, I'm Sandra — and I bake from the heart.</div>
+    <div class="about-card">
+      <div class="about-avatar">S</div>
+      <div class="about-text">
+        <p>What started as weekend treats for family became something bigger: a community of <strong>Austin neighbors</strong> who believe food is love, and love deserves real ingredients. No preservatives. No shortcuts. Just honest, beautiful pastries — croissants that shatter just right, cinnamon rolls that smell like Saturday mornings, tarts that look too pretty to eat (but you will).<br><br>
+        <strong>Sandra's Sweet Corner is my kitchen, my craft, and my joy.</strong> I'm so glad you found us.</p>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section" id="menu-sec">
+    <div class="section-tag">Full Menu</div>
+    <div class="section-title">Something for Every Sweet Tooth</div>
+    <div class="menu-tabs">
+      <div class="tab active" onclick="filterMenu('all', this)">All Items</div>
+      <div class="tab" onclick="filterMenu('croissants', this)">Croissants</div>
+      <div class="tab" onclick="filterMenu('rolls', this)">Rolls & Buns</div>
+      <div class="tab" onclick="filterMenu('tarts', this)">Tarts & Pies</div>
+      <div class="tab" onclick="filterMenu('seasonal', this)">Seasonal</div>
+    </div>
+    <div class="menu-list" id="menu-list"></div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="cta-block">
+    <h2>Ready to taste the difference?</h2>
+    <p>Place your order today — pickup available in Austin, Texas.<br>Let's make your next occasion unforgettable, one pastry at a time.</p>
+    <button class="cta-btn" onclick="openContact()">Get in Touch</button>
+  </div>
+
+  <div class="footer">
+    <p><strong>Sandra's Sweet Corner</strong> — Baked with love, right here in Austin. &nbsp;|&nbsp; Austin, Texas &nbsp;|&nbsp; +1 512-436-3426</p>
+  </div>
+
+  <div class="contact-overlay" id="contactOverlay" onclick="handleOverlayClick(event)">
+    <div class="contact-modal">
+      <button class="modal-close" onclick="closeContact()">✕</button>
+      <div class="modal-title">Let's Connect!</div>
+      <div class="modal-sub">Reach out to place an order, ask about custom pastries, or just say hello.</div>
+      <a class="contact-option" href="tel:+15124363426">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-label">Call Us</div>
+          <div class="contact-value">+1 512-436-3426</div>
+        </div>
+      </a>
+      <a class="contact-option" href="mailto:sandrawalker65327@gmail.com">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <div class="contact-label">Email Us</div>
+          <div class="contact-value">sandrawalker65327@gmail.com</div>
+        </div>
+      </a>
+      <a class="contact-option" href="https://wa.me/13484952248" target="_blank">
+        <div class="contact-icon">💬</div>
+        <div>
+          <div class="contact-label">WhatsApp</div>
+          <div class="contact-value">+1 348-495-2248</div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const menuItems = [
+      { category: 'croissants', icon: '🥐', name: 'Classic Butter Croissant', desc: '72 hours of patience, dozens of hand-folded layers, one perfect shatter-and-melt bite.', price: '$4.50', badge: 'Best Seller' },
+      { category: 'croissants', icon: '🧀', name: 'Ham & Gruyère Croissant', desc: 'Savory, buttery layers filled with smoky ham and melted Gruyère. Perfect any time of day.', price: '$6.50', badge: '' },
+      { category: 'croissants', icon: '🍫', name: 'Chocolate Croissant', desc: 'Dark Belgian chocolate nestled inside flaky, golden pastry. A bakery classic done right.', price: '$5.00', badge: '' },
+      { category: 'croissants', icon: '🌸', name: 'Almond Croissant', desc: 'Twice-baked with rich almond cream and toasted sliced almonds. Dangerously good.', price: '$5.50', badge: 'Fan Fave' },
+      { category: 'rolls', icon: '🌀', name: 'Brown Butter Cinnamon Roll', desc: 'Soft, pillowy, glazed with cream cheese drizzle. Smells like Saturday mornings.', price: '$5.00', badge: 'Best Seller' },
+      { category: 'rolls', icon: '🍊', name: 'Orange Cardamom Roll', desc: 'Bright citrus glaze meets warm cardamom in this fragrant, tender bun.', price: '$5.50', badge: 'Seasonal' },
+      { category: 'rolls', icon: '🫐', name: 'Blueberry Cream Cheese Danish', desc: 'Flaky pastry, velvety cream cheese, and juicy blueberry compote in every bite.', price: '$5.00', badge: '' },
+      { category: 'rolls', icon: '🍯', name: 'Sticky Pecan Bun', desc: 'Caramel-glazed, loaded with toasted pecans. Sweet, sticky, completely irresistible.', price: '$6.00', badge: '' },
+      { category: 'tarts', icon: '🥧', name: 'Honey Almond Tart', desc: 'Crisp shell, silky almond cream, finished with local wildflower honey. Beautiful and delicious.', price: '$7.00', badge: 'Signature' },
+      { category: 'tarts', icon: '🍋', name: 'Lemon Curd Tart', desc: 'Bright, tangy lemon curd in a buttery shell, topped with a cloud of toasted meringue.', price: '$6.50', badge: '' },
+      { category: 'tarts', icon: '🍓', name: 'Strawberry Custard Tart', desc: 'Vanilla bean custard, fresh strawberries, and a light apricot glaze. Summer in a bite.', price: '$7.00', badge: '' },
+      { category: 'tarts', icon: '🍫', name: 'Dark Chocolate Ganache Tart', desc: 'Silky, rich ganache in a crisp cocoa shell. For the serious chocolate lover.', price: '$7.50', badge: '' },
+      { category: 'seasonal', icon: '🎃', name: 'Pumpkin Spice Croissant', desc: 'Warm pumpkin spice filling wrapped in flaky, buttery layers. Fall in every bite.', price: '$5.50', badge: 'Limited' },
+      { category: 'seasonal', icon: '🍎', name: 'Apple Rose Tart', desc: 'Thinly sliced apples fanned into a rose, nestled on almond cream. Almost too pretty to eat.', price: '$8.00', badge: 'Limited' },
+      { category: 'seasonal', icon: '🎄', name: 'Cranberry Orange Danish', desc: 'Tart cranberry compote and bright orange zest on a flaky cream cheese base.', price: '$5.50', badge: 'Limited' },
+    ];
+
+    function renderMenu(filter) {
+      const list = document.getElementById('menu-list');
+      const items = filter === 'all' ? menuItems : menuItems.filter(i => i.category === filter);
+      list.innerHTML = items.map(item => `
+        <div class="menu-row">
+          <div class="menu-row-left">
+            <div class="menu-icon">${item.icon}</div>
+            <div>
+              <div class="menu-name">${item.name}${item.badge ? `<span class="menu-badge">${item.badge}</span>` : ''}</div>
+              <div class="menu-desc">${item.desc}</div>
+            </div>
+          </div>
+          <div class="menu-price">${item.price}</div>
+        </div>
+      `).join('');
+    }
+
+    function filterMenu(cat, el) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+      renderMenu(cat);
+    }
+
+    function openContact() { document.getElementById('contactOverlay').classList.add('open'); }
+    function closeContact() { document.getElementById('contactOverlay').classList.remove('open'); }
+    function handleOverlayClick(e) { if (e.target === document.getElementById('contactOverlay')) closeContact(); }
+
+    renderMenu('all');
+  </script>
+</body>
+</html>
